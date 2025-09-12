@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template>
+	<uid>org.bayrell.virtual_space</uid>
+	<name>Virtual Space</name>
+	<version>0.5</version>
+	<maintainer>Ildar &lt;ildar@bayrell.org&gt;</maintainer>
+	<date>2025-07-12 16:12:07+05:00</date>
+	<arch>amd64</arch>
+	<arch>arm64v8</arch>
+	<marketplace>https://cloud.bayrell.org/</marketplace>
+	<link name="Docker hub">https://hub.docker.com/r/bayrell/virtual_space</link>
+	<link name="Github">https://github.com/bayrell-os/virtual_space</link>
+	<xml name="github.com">https://raw.githubusercontent.com/bayrell-os/virtual_space/main/org.bayrell.virtual_space.xml</xml>
+	<yaml>
+		<services>
+			<_var_app_name_>
+				<image>docker.io/bayrell/virtual_space:0.5</image>
+				<hostname>{{.Service.Name}}.{{.Task.ID}}.local</hostname>
+				<environment>
+					<DB_HOST>_db_host_</DB_HOST>
+					<DB_USERNAME>_db_username_</DB_USERNAME>
+					<DB_PASSWORD>_db_password_</DB_PASSWORD>
+					<DB_NAME>_db_name_</DB_NAME>
+					<DB_SECRET>_db_secret_</DB_SECRET>
+					<DOMAIN>_domain_</DOMAIN>
+					<JWT_SECRET>_jwt_secret_</JWT_SECRET>
+				</environment>
+				<volumes>_var_app_name_:/data</volumes>
+			</_var_app_name_>
+		</services>
+		<volumes>
+			<_var_app_name_ />
+		</volumes>
+	</yaml>
+	<variables>
+		<variable>
+			<name>_db_host_</name>
+			<label>Database Host</label>
+			<type>string</type>
+			<default></default>
+		</variable>
+		<variable>
+			<name>_db_username_</name>
+			<label>Database username</label>
+			<type>string</type>
+			<default></default>
+		</variable>
+		<variable>
+			<name>_db_password_</name>
+			<label>Database password</label>
+			<type>string</type>
+			<default></default>
+		</variable>
+		<variable>
+			<name>_db_name_</name>
+			<label>Database name</label>
+			<type>string</type>
+			<default></default>
+		</variable>
+		<variable>
+			<name>_db_secret_</name>
+			<label>Database secret</label>
+			<type>string</type>
+			<default></default>
+		</variable>
+		<variable>
+			<name>_domain_</name>
+			<label>Domain</label>
+			<type>string</type>
+			<default></default>
+		</variable>
+		<variable>
+			<name>_jwt_secret_</name>
+			<label>JWT secret</label>
+			<type>string</type>
+			<default></default>
+		</variable>
+	</variables>
+	<modificators>
+		<li>org.bayrell.modificator.cloud_os</li>
+		<li>org.bayrell.modificator.deploy_hostname</li>
+	</modificators>
+	<patch>
+		<name>Template patch</name>
+		<operations>
+			<operation type="add" priority="100">
+				<path>/template/yaml/services/_var_app_name__authelia/deploy</path>
+				<value>
+					<placement>
+						<constraints array="true">node.hostname == _var_hostname_</constraints>
+					</placement>
+				</value>
+			</operation>
+		</operations>
+	</patch>
+</template>
